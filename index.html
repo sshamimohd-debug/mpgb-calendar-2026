@@ -784,7 +784,7 @@
     
     <div class="appbar" id="touchArea">
       <div class="row1">
-        <div class="headerTitle">MPGB Calendar – 2026</div>
+        <div class="headerTitle">MPGB Calendar – 2027</div>
         <div class="actions">
           <button class="iconbtn" type="button" title="Previous" aria-label="Previous month" onclick="prevMonth()">&#x2039;</button>
           <button class="iconbtn" type="button" title="Next" aria-label="Next month" onclick="nextMonth()">&#x203A;</button>
@@ -794,7 +794,7 @@
       </div>
 
       <div class="monthTitle">
-        <div class="monthText" id="monthText">January 2026</div>
+        <div class="monthText" id="monthText">January 2027</div>
         <div class="hint">Swipe ◀ ▶ to change month</div>
       </div>
 
@@ -865,10 +865,10 @@
   const YEAR_MAX = 2027;
 
   // ===== STATE =====
-  let current = new Date(2026, 0, 1); // Default Jan 2026
+  let current = new Date(2027, 0, 1); // Default Jan 2027
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
-  // Bank holidays: 2026 filled; 2025/2027 placeholders (add later if needed)
+  // 2027: MPGB HR circular 2026-27/138 dated 28 December 2026.
   const BANK_HOLIDAYS = {
     2025: {
       // "2025-01-26": "Republic Day",
@@ -895,9 +895,28 @@
       "2026-12-25": "Christmas"
     },
     2027: {
-      // "2027-01-26": "Republic Day",
+      "2027-01-26": "Republic Day",
+      "2027-03-06": "Mahashivratri",
+      "2027-03-10": "Id-ul-Fitr",
+      "2027-03-23": "Holi",
+      "2027-03-26": "Good Friday",
+      "2027-04-01": "Bank Annual Closing",
+      "2027-04-15": "Ram Navami",
+      "2027-04-19": "Mahavir Jayanti",
+      "2027-05-17": "Eid-uz-Zuha",
+      "2027-05-20": "Buddh Purnima",
+      "2027-06-16": "Moharram",
+      "2027-08-17": "Raksha Bandhan",
+      "2027-08-25": "Janmashtami",
+      "2027-10-02": "Gandhi Jayanti",
+      "2027-10-09": "Dussehra (Vijayadashami)",
+      "2027-10-29": "Diwali",
+      "2027-10-30": "Govardhan Puja",
+      "2027-12-25": "Christmas"
     }
   };
+
+  const SUNDAY_OBSERVANCES = {"2027-08-15":"Independence Day / Milad-un-Nabi","2027-11-14":"Guru Nanak Jayanti"};
 
   // ===== Helpers =====
   function pad2(n){ return String(n).padStart(2,"0"); }
@@ -1148,7 +1167,9 @@
     const k = keyOf(y,m,d);
     const name = map[k];
 
-    if(name){
+    if(SUNDAY_OBSERVANCES[k]){
+      el.textContent = `Sunday: ${SUNDAY_OBSERVANCES[k]} (no separate bank holiday)`;
+    } else if(name){
       el.innerHTML = `Holiday: <span>${name}</span>`;
     } else {
       // keep month summary (better UX than "None")
@@ -1167,6 +1188,7 @@
 
     document.getElementById("monthText").textContent = `${MONTHS[m]} ${y}`;
     
+    document.querySelector(".headerTitle").textContent = `MPGB Calendar – ${y}`;
     syncJump();
 
     const grid = document.getElementById("grid");
@@ -1211,6 +1233,14 @@
         label.className = "holiday-label";
         label.textContent = bh[k];
         label.setAttribute("aria-label", bh[k]);   // full name accessible
+        div.appendChild(label);
+      }
+
+      if(SUNDAY_OBSERVANCES[k]){
+        const label = document.createElement("span");
+        label.className = "holiday-label";
+        label.textContent = SUNDAY_OBSERVANCES[k];
+        div.title = SUNDAY_OBSERVANCES[k] + " (Sunday)";
         div.appendChild(label);
       }
 
